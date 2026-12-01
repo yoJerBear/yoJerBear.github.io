@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ---- Design tokens: change these to re-theme the whole site ---- */
+@theme {
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-night: #0d1022;
+  --color-panel: #151937;
+  --color-line: #262c55;
+  --color-text: #e9ebff;
+  --color-muted: #9aa0cc;
+
+  --color-peri: #8b9bff;
+  --color-mint: #6ee7c8;
+  --color-peach: #ffb38a;
+  --color-rose: #ff8fb1;
+  --color-sun: #ffd978;
+}
+
+@layer base {
+  html { background: var(--color-night); }
+  body {
+    min-height: 100vh;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(60rem 40rem at 15% -10%, rgba(139, 155, 255, 0.16), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 10%, rgba(255, 143, 177, 0.10), transparent 60%),
+      var(--color-night);
+    background-attachment: fixed;
+  }
+  :focus-visible { outline: 2px solid var(--color-peri); outline-offset: 3px; border-radius: 6px; }
+}
+
+/* ---- Word cloud motion ---- */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(var(--rot)); }
+  33%      { transform: translate(var(--dx), calc(var(--dy) * -0.6)) rotate(calc(var(--rot) * -0.5)); }
+  66%      { transform: translate(calc(var(--dx) * -0.7), var(--dy)) rotate(calc(var(--rot) * 0.6)); }
+}
+
+.word {
+  animation: drift var(--dur) ease-in-out var(--delay) infinite;
+  transition: opacity 0.3s, filter 0.3s, scale 0.25s;
+}
+.word:hover, .word:focus-visible { animation-play-state: paused; scale: 1.12; }
+.cloud:has(.word:hover) .word:not(:hover),
+.cloud:has(.word[aria-pressed="true"]) .word[aria-pressed="false"] { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; transform: rotate(var(--rot)); }
+}
