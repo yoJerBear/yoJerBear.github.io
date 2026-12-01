@@ -1,70 +1,63 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ideas } from '../data/ideas.js'
 
+// Tailwind needs full class names written out, so keep these as literals.
+const SIZES = [
+  'text-base font-medium md:text-lg',
+  'text-xl font-semibold md:text-2xl',
+  'text-2xl font-semibold md:text-4xl',
+  'text-4xl font-bold md:text-5xl',
+  'text-5xl font-extrabold md:text-7xl',
+]
+const COLORS = ['text-peri', 'text-mint', 'text-peach', 'text-rose', 'text-sun']
+
+// Stable pseudo-random number per (index, key) so layout doesn't jump on re-render.
+const rand = (i, k) => {
+  const s = Math.sin(i * 9301 + k * 49297) * 233280
+  return s - Math.floor(s)
+}
+
 export default function Brainstorm() {
-  const board = useRef(null)
-  const drag = useRef(null)
-  const [pos, setPos] = useState(() =>
-    Object.fromEntries(ideas.map((i) => [i.id, { x: i.x, y: i.y }]))
-  )
-  const [top, setTop] = useState(null)
-
-  const start = (e, idea) => {
-    const rect = board.current.getBoundingClientRect()
-    const note = e.currentTarget.getBoundingClientRect()
-    drag.current = {
-      id: idea.id,
-      dx: e.clientX - note.left,
-      dy: e.clientY - note.top,
-      rect,
-      w: note.width,
-      h: note.height,
-    }
-    e.currentTarget.setPointerCapture(e.pointerId)
-    setTop(idea.id)
-  }
-
-  const move = (e) => {
-    const d = drag.current
-    if (!d) return
-    const x = ((e.clientX - d.dx - d.rect.left) / d.rect.width) * 100
-    const y = ((e.clientY - d.dy - d.rect.top) / d.rect.height) * 100
-    const maxX = 100 - (d.w / d.rect.width) * 100
-    const maxY = 100 - (d.h / d.rect.height) * 100
-    setPos((p) => ({
-      ...p,
-      [d.id]: {
-        x: Math.min(Math.max(x, 0), maxX),
-        y: Math.min(Math.max(y, 0), maxY),
-      },
-    }))
-  }
-
-  const end = () => { drag.current = null }
+  const [open, setOpen] = useState(null)
+  const active = open === null ? null : ideas[open]
 
   return (
-    <main className="page wide">
-      <h2>Brainstorm</h2>
-      <p className="hint">Loose ideas, unfinished on purpose. Drag them around.</p>
-      <div className="board" ref={board}>
-        {ideas.map((idea) => (
-          <div
-            key={idea.id}
-            className={`note ${idea.size || 'md'}`}
+    <main className="mx-auto max-w-5xl px-5 pb-24 pt-16">
+      <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Brainstorm</h2>
+      <p className="mt-3 max-w-prose text-muted">
+        Loose ideas, unfinished on purpose. Hover to freeze one, click to read it.
+      </p>
+
+      <div className="cloud mt-10 flex min-h-[55vh] flex-wrap items-center justify-center gap-x-8 gap-y-6 rounded-3xl border border-line/60 bg-panel/30 px-4 py-12">
+        {ideas.map((idea, i) => (
+          <button
+            key={idea.text}
+            type="button"
+            aria-pressed={open === i}
+            onClick={() => setOpen(open === i ? null : i)}
+            className={`word cursor-pointer leading-tight tracking-tight font-display ${SIZES[idea.size - 1]} ${COLORS[i % COLORS.length]}`}
             style={{
-              left: `${pos[idea.id].x}%`,
-              top: `${pos[idea.id].y}%`,
-              transform: `rotate(${idea.tilt || 0}deg)`,
-              zIndex: top === idea.id ? 10 : 1,
+              '--dx': `${Math.round((rand(i, 1) - 0.5) * 40)}px`,
+              '--dy': `${Math.round((rand(i, 2) - 0.5) * 36)}px`,
+              '--rot': `${((rand(i, 3) - 0.5) * 8).toFixed(1)}deg`,
+              '--dur': `${(9 + rand(i, 4) * 9).toFixed(1)}s`,
+              '--delay': `${(-rand(i, 5) * 12).toFixed(1)}s`,
             }}
-            onPointerDown={(e) => start(e, idea)}
-            onPointerMove={move}
-            onPointerUp={end}
-            onPointerCancel={end}
           >
             {idea.text}
-          </div>
+          </button>
         ))}
+      </div>
+
+      <div className="mt-6 min-h-24 rounded-2xl border border-line bg-panel/60 p-6" aria-live="polite">
+        {active ? (
+          <>
+            <p className="font-display text-xl font-semibold">{active.text}</p>
+            <p className="mt-1 text-muted">{active.detail || 'No notes yet. Still just a spark.'}</p>
+          </>
+        ) : (
+          <p className="text-muted">Pick a word to read the idea behind it.</p>
+        )}
       </div>
     </main>
   )

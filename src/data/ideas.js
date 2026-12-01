@@ -1,15 +1,22 @@
-// Each idea is a note on the brainstorm board.
-// x / y: position as a percentage of the board (0-100)
-// tilt:  rotation in degrees (small numbers look best)
-// size:  'sm' | 'md' | 'lg'   (optional, defaults to 'md')
-// Visitors can drag notes around, but their moves reset on refresh.
-// To "move" a note for everyone, change x / y here and push.
+// Every idea becomes a drifting word or phrase in the cloud.
+// text:   what shows in the cloud (keep it short)
+// size:   1 (small) to 5 (huge) - how loud the idea is
+// detail: optional longer note, shown when a visitor clicks it
+// Order matters a little: neighbors in this list sit near each other.
 export const ideas = [
-  { id: 1, text: 'A tool that turns commit history into a diary', x: 6, y: 8, tilt: -3, size: 'md' },
-  { id: 2, text: 'What if every project page had a "what went wrong" section?', x: 44, y: 5, tilt: 2, size: 'lg' },
-  { id: 3, text: 'Pi-hole dashboard, but pretty', x: 74, y: 18, tilt: -2, size: 'sm' },
-  { id: 4, text: 'Tiny games under 100 lines', x: 18, y: 42, tilt: 3, size: 'sm' },
-  { id: 5, text: 'Weekly sketch of something I almost built', x: 52, y: 46, tilt: -1.5, size: 'md' },
-  { id: 6, text: '???', x: 82, y: 58, tilt: 4, size: 'sm' },
-  { id: 7, text: 'Write about the boring parts of side projects', x: 10, y: 72, tilt: -2, size: 'lg' },
+  { text: 'commit diary', size: 4, detail: 'A tool that turns git history into a readable daily journal.' },
+  { text: 'what went wrong', size: 5, detail: 'Every project page gets an honest "what went wrong" section.' },
+  { text: 'pi-hole dashboard', size: 3, detail: 'The stats view I wish Pi-hole shipped with. Prettier, calmer.' },
+  { text: 'tiny games', size: 3, detail: 'Playable games in under 100 lines of code.' },
+  { text: 'almost built', size: 4, detail: 'A weekly sketch of something I almost built, and why I stopped.' },
+  { text: '???', size: 2 },
+  { text: 'boring parts', size: 4, detail: 'Writing about the unglamorous middle of side projects.' },
+  { text: 'sound toys', size: 2 },
+  { text: 'weather poems', size: 3, detail: 'Tomorrow\'s forecast, rewritten as a short poem.' },
+  { text: 'offline-first', size: 2 },
+  { text: 'tools for one', size: 3, detail: 'Software built for exactly one user. Me.' },
+  { text: 'mapping', size: 1 },
+  { text: 'slow web', size: 2 },
+  { text: 'pixel art', size: 1 },
+  { text: 'home lab', size: 3, detail: 'Everything I run at home, documented.' },
 ]

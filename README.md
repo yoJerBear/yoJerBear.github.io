@@ -1,21 +1,20 @@
 # Portfolio
 
-Minimal React portfolio (Vite) for GitHub Pages.
+React + Vite + Tailwind CSS (v4) portfolio for GitHub Pages.
 
 ## Edit content (no React needed)
 - `src/data/site.js`      name, intro, links
 - `src/data/projects.js`  the Work page
-- `src/data/ideas.js`     notes on the Brainstorm board
+- `src/data/ideas.js`     the Brainstorm word cloud (text, size 1-5, optional detail)
 
-## Run locally
+## Change the look
+- Colors and fonts: the `@theme` block at the top of `src/styles.css`
+- Cloud motion: the `drift` keyframes in `src/styles.css`
+- Layout and spacing: Tailwind classes inside `src/pages/*.jsx`
+
+## Run locally (Node 18+; `nvm use` picks 20)
     npm install
     npm run dev
 
 ## Deploy
-1. Create a repo named `yourusername.github.io` and push this project to `main`.
-2. In the repo: Settings -> Pages -> Source: **GitHub Actions**.
-3. Every push to `main` rebuilds and publishes the site.
-
-## Make changes
-- Styles: `src/styles.css` (colors are variables at the top)
-- Pages: `src/pages/`; add a route in `src/App.jsx`
+Push to `main`. In Settings -> Pages, set Source to **GitHub Actions**.
